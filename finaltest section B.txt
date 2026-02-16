@@ -1,0 +1,51 @@
+Section B – Conceptual Questions
+1. Lifting State Up
+In React, data flows down (parent to child).Lifting state up" happens when two sibling components need to share the same changing data.
+Instead of trying to force them to talk to each other, you move the state to their closest common parent.
+Example:
+Imagine two components: a TemperatureInput and a TemperatureDisplay. To keep them in sync, the state lives in the Calculator (parent).
+The parent holds the temperature state.
+The parent passes that state down as a prop to the display.
+The parent passes a callback function to the input so it can update the parent's state.
+
+2. What is debugging in React? Mention 3 common issues and fixes.
+
+Answer: 2. Debugging in ReactDebugging is the process of finding and fixing bugs (errors or unexpected behavior) in your code. 
+In React, this usually involves checking if your props are correct or if your state is updating when it should.
+1 State not updating
+2 Infinite Loops: Calling a state update inside a useEffect without dependencies.Add a dependency array[] to your useEffect hook.
+3 Prop Drilling: Passing data through 5 layers of components that don't need it.Use React Context or a state management library like Redux.
+
+3. What is Redux? Explain store, actions, reducers with example and difference between Redux and MobX?
+
+Answer: Redux is a pattern and library for managing global state. Think of it as a centralized bank for your app's data.
+Store: The single source of truth (the vault).
+Actions: A plain object describing what happened.
+Reducers: Functions that take the current state + the action, and return a new state.
+Example:
+If you click a like button, an Action (CLICK_LIKE) is dispatched. The Reducer sees this and calculates the new Like Count.
+The Store updates, and the UI re-renders.
+Redux vs MobX
+Redux: Strict, functional, and explicit. You have to write more boilerplate code, but it’s very predictable.
+MobX: More magical and automated. It uses observables to update the UI automatically when data changes, requiring less code.
+
+4. What are React Hooks? Explain with examples.
+
+Answer: Hooks are functions that let you "hook into" React state and lifecycle features from function components
+useState:
+Used for storing data that changes.
+const [count, setCount] = useState(0);
+useEffect:
+Used for side effects like fetching data or manual DOM changes.
+useEffect(() => {
+  console.log("render");
+}, []);
+
+5. Explain Virtual DOM in React with example
+
+Anser: Updating the actual browser DOM is expensive means slow. To fix this, React creates a Virtual DOM a lightweight copy of the real DOM in memory.
+Example:
+You update a list item.
+React updates the Virtual DOM first.
+React compares the new Virtual DOM with a snapshot of the old one.
+React calculates the smallest possible change and updates only that specific spot in the Real DOM.

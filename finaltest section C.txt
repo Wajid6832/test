@@ -1,0 +1,158 @@
+Section C – Debugging & Fix the Code
+
+Q1 – State Update Bug
+
+Answer: 
+function increment() {
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+}
+react state updates are asynchronous and batched.
+using the functional update ensures the latest state value is used.
+
+Q2. Infinite Loop Bug
+
+fetchData is recreated on every render.
+since it’s in the dependency array, React sees it as changed .effect runs again.state updates.re-render.infinite loop
+
+useEffect(() => {
+fetch("https://jsonplaceholder.typicode.com/posts")
+ .then(res => res.json())
+ .then(res => setData(res));
+}, []);
+
+Q3.Key Bug File: List.js
+
+react uses key to identify which items changed during reconciliation.
+without keys,react cannot efficiently update the DOM.
+
+function List({ items }) {
+ return (
+ <ul>
+ {items.map(item => (
+ <li key={item.id}>{item.name}</li>
+ ))}
+ </ul>
+  );
+}
+
+Q4. Redux State Mutation File: reducer.js
+
+this mutates the existing state.
+redux reducers must be pure and immutable.
+case "INC":
+return { ...state, count: state.count + 1};
+
+redux relies on immutability to detect changes.
+direct mutation prevents proper state comparison.
+
+Q5 – Bug (Firebase) File: Login.jsx
+
+the function is asynchronous but not awaited.
+No error handling exists
+
+const handleLogin = async () => {
+try{
+const res = await signInWithEmailAndPassword(auth,email,password);
+setUser(res.user.email);
+}
+catch (error) {
+console.error(error.message);
+}
+};
+
+firebase authentication returns a Promise.
+Without await, success and failure states cannot be handled properly.
+
+Q6 Browser Storage File: storage.js
+
+local storege stores only strings not object
+
+export function saveUser() {
+const user = { name: "Ali", age: 25 };
+localStorage.setItem("user", JSON.stringify(user));
+}
+export function getUser() {
+return JSON.parse(localStorage.getItem("user"));
+}
+
+objects must converted to JSON strings before storing.
+
+Q7 – Stripe Flow Bug File: checkout.js
+
+stripe checkout session must be created on the backend.
+also,async handling is missing.
+
+export async function handleCheckout() {
+const response = await fetch("/create-checkout-session", {
+method: "POST"
+});
+const session = await response.json();
+const stripe = await stripePromise;
+await stripe.redirectToCheckout({
+sessionId: session.id
+});
+}
+
+Q8. Updating UI Bug File: store.js
+
+custom store updates, but React does not re-render.
+react doesn’t track external object changes
+
+function Counter() {
+const [count, setCount] = useState(store.count);
+const handleClick = () => {
+store.increment();
+setCount(store.count);
+};
+return (
+<div>
+<h2>{count}</h2>
+<button onClick={handleClick}>Increase</button>
+</div>
+);
+}
+react only re-renders when state or props change.
+direct object mutation outside React doesn’t trigger updates.
+
+Q9 – Controlled Component Bug File: Input.js
+
+no onChange handler.input becomes read-only
+
+function Input({ name, setName }) {
+return (
+<div>
+<input
+value={name}
+onChange={(e) => setName(e.target.value)}
+/>
+</div>
+);
+}
+A controlled component requires both value and onChange.
+
+Q10 – Re-render Bug File: LargeList.jsx
+
+handleClick is recreatd on every render
+
+function LargeList({ items }) {
+const handleClick = useCallback(() => {
+console.log("clicked");
+}, []);
+return (
+<div>
+{items.map(item => (
+<div key={item} onClick={handleClick}>
+{item}
+</div>
+))}
+</div>
+);
+}
+export default React.memo(LargeList);
+
+functions are recreated on every render
+new reference child re-renders
+useCallback + React.memo prevents unnecessary renders.
+
+

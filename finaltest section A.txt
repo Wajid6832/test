@@ -1,0 +1,94 @@
+Section A – MCQs
+1. In React 19, Server Components are mainly used for
+
+Answer:  B) Rendering on the server to reduce client bundle size.
+
+2. What will be the output?
+console.log(typeof null)
+
+Answer: B) object
+
+3. What does useEffect(() => {}, []) mean?
+
+Answer: B) Runs once on mount
+
+4. In Redux, reducers must be
+
+Answer: A) Pure functions
+
+5. What is the purpose of Provider in Redux
+
+Answer: B) Making store available
+
+6. MobX primarily uses
+
+Answer: B) Observables
+
+7. Which storage persists even after browser restart?
+
+Answer: B) localStorage
+
+8. What does useCallback prevent?
+
+Answer: B) Re-renders due to new function reference
+
+9. Firebase in React is mainly used for
+
+Answer: B) Backend services (Auth, Firestore)
+
+10. Stripe is used for:
+
+Answer: B) Payment
+
+11.  Closures
+
+Answer:  A closure is a function bundled together with references to its surrounding state (the lexical environment). In simpler terms: a closure allows an inner
+ function to access the scope of an outer function even after the outer function has finished executing
+
+12.  async/await 
+Introduced in ES2017, async/await is "syntactic sugar" built on top of Promises. It allows you to write asynchronous code that looks and behaves 
+like synchronous code.
+async functions always return a Promise.
+await pauses the execution of the function until the Promise settles.
+
+13. Promises
+A Promise is an object representing the eventual completion (or failure) of an asynchronous operation. It exists in one of three states:
+Pending: Initial state.
+Fulfilled: Operation succeeded.
+Rejected: Operation failed.
+
+14. Key Props (React)
+The key prop is a special attribute you must include when creating lists of elements.
+Why? React uses keys to identify which items have changed, been added, or been removed.
+Performance: Without unique keys, React might re-render the entire list instead of just the modified element.
+
+15. Controlled Components
+In React, a controlled component is an input element whose value is driven by the state.
+The "source of truth" lives in the React component rather than the DOM.
+
+16. Redux Middleware
+Middleware provides a third-party extension point between dispatching an action and the moment it reaches the reducer.
+Common Use: Logging, crash reporting, or handling asynchronous API calls (like redux-thunk or redux-saga).
+
+17. MobX Computed Values
+In MobX, computed values are values that can be derived from the existing state using a pure function.
+Optimization: They are highly optimized; they are cached and only re-compute if the underlying observable state they depend on changes.
+Think of them as "formulas" in an Excel sheet.
+
+18. JSON.stringify vs. JSON.parse
+JSON.stringify(): Converts a JavaScript object or value into a JSON string (useful for sending data to a server).
+JSON.parse(): Converts a JSON string back into a JavaScript object (useful when receiving data from a server).
+
+19. The Event Loop
+The Event Loop is the secret sauce that allows JavaScript to be non-blocking despite being single-threaded.
+Call Stack: Executes synchronous code.
+Web APIs: Handles async tasks (timers, fetch).
+Task Queues: When an async task finishes, its callback moves here.
+The Loop: Once the Call Stack is empty, the Event Loop pushes the next task from the queue into the stack.
+
+20. React Rendering Behavior
+React rendering is a two-phase process:
+Render Phase: React calls your components to figure out what the UI should look like. It creates a "Virtual DOM" and compares it to the previous version (Diffing).
+Commit Phase: React applies the calculated differences to the actual browser DOM.
+Trigger: A render is triggered by a change in State or Props.
+
